@@ -1,0 +1,14 @@
+services:
+  app:
+    image: voidauth/voidauth:1.19.3
+    ports:
+      - "3000"
+    environment:
+      APP_URL: ${APP_URL:?set APP_URL to the published NAS URL}
+      STORAGE_KEY: ${STORAGE_KEY:?set a random 32-character STORAGE_KEY}
+      DB_ADAPTER: sqlite
+      DB_HOST: localhost
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD for the local SQLite adapter}
+    volumes:
+      - ./app-data:/app/config
+    restart: unless-stopped
